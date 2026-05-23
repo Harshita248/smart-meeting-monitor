@@ -1,0 +1,83 @@
+<div class="dashboard">
+
+  <!-- ── Header ─────────────────────────────────────────────────────────── -->
+  <header class="dashboard__header">
+    <div class="dashboard__brand">
+      <span class="dashboard__logo">⚡</span>
+      <h1>Smart Meeting Monitor</h1>
+    </div>
+    <div class="ws-badge" [ngClass]="'ws-badge--' + wsState.toLowerCase()">
+      WS: {{ wsState }}
+    </div>
+  </header>
+
+  <!-- ── Main ───────────────────────────────────────────────────────────── -->
+  <main class="dashboard__content">
+
+    <!-- Health Card -->
+    <section class="card" aria-labelledby="health-title">
+      <div class="card__header">
+        <h2 id="health-title" class="card__title">Backend Health</h2>
+        <button class="btn btn--outline" (click)="loadHealth()" [disabled]="loading">
+          ↻ Refresh
+        </button>
+      </div>
+
+      <!-- Loading -->
+      <app-loading-spinner
+        *ngIf="loading"
+        message="Checking backend status…"
+        size="md">
+      </app-loading-spinner>
+
+      <!-- Error -->
+      <div class="alert alert--error" role="alert" *ngIf="error && !loading">
+        <span>{{ error }}</span>
+        <button class="btn btn--sm" (click)="loadHealth()">Retry</button>
+      </div>
+
+      <!-- Data -->
+      <dl class="health-grid" *ngIf="health && !loading && !error">
+        <dt>Status</dt>
+        <dd>
+          <span class="badge" [ngClass]="'badge--' + health.status.toLowerCase()">
+            {{ health.status }}
+          </span>
+        </dd>
+
+        <dt>Environment</dt>
+        <dd>{{ health.environment }}</dd>
+
+        <dt>Version</dt>
+        <dd>{{ health.version }}</dd>
+
+        <dt>Java</dt>
+        <dd>{{ health.system.javaVersion }}</dd>
+
+        <dt>Uptime</dt>
+        <dd>{{ health.system.uptimeSeconds | number }}s</dd>
+
+        <dt>CPU cores</dt>
+        <dd>{{ health.system.availableProcessors }}</dd>
+
+        <dt>Memory (free / total)</dt>
+        <dd>{{ health.system.freeMemoryMb }} MB / {{ health.system.totalMemoryMb }} MB</dd>
+
+        <dt>Timestamp</dt>
+        <dd>{{ health.timestamp | date:'medium' }}</dd>
+      </dl>
+    </section>
+
+    <!-- Placeholder cards for upcoming phases -->
+    <section class="card card--muted" aria-label="Coming soon">
+      <h2 class="card__title card__title--muted">Meeting Fatigue Score</h2>
+      <p class="placeholder-text">Phase 2 — Real-time fatigue analytics via WebSocket</p>
+    </section>
+
+    <section class="card card--muted" aria-label="Coming soon">
+      <h2 class="card__title card__title--muted">Productivity Timeline</h2>
+      <p class="placeholder-text">Phase 3 — Kafka-powered event stream visualisation</p>
+    </section>
+
+  </main>
+</div>

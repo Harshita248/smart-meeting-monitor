@@ -1,0 +1,35 @@
+# Root ignores
+.env
+.env.local
+.env.*.local
+docker-volumes/
+
+# ── Angular / Node ──────────────────────────────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/.sass-cache/
+frontend/coverage/
+
+# ── Spring Boot / Maven ─────────────────────────────────────────────────────
+backend/target/
+!backend/**/src/main/**/target/
+!backend/**/src/test/**/target/
+
+# ── IDEs ────────────────────────────────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+*.classpath
+*.project
+*.factorypath
+.vscode/*.launch.settings
+
+# ── OS ──────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Logs ────────────────────────────────────────────────────────────────────
+*.log
+logs/

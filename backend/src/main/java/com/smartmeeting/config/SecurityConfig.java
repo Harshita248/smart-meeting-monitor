@@ -32,6 +32,7 @@ public class SecurityConfig {
                 session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(
+                    // Phase 1
                     "/api/health",
                     "/actuator/health",
                     "/actuator/info",
@@ -39,7 +40,10 @@ public class SecurityConfig {
                     "/swagger-ui/**",
                     "/swagger-ui.html",
                     "/ws/**",
-                    "/h2-console/**"
+                    "/h2-console/**",
+                    // Phase 2 — events API (JWT auth added in Phase 3)
+                    "/api/events",
+                    "/api/events/**"
                 ).permitAll()
                 .anyRequest().authenticated()
             )
